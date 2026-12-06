@@ -13,14 +13,18 @@ BASE = "https://data.binance.vision/data/spot"
 def get(url, path):
     if os.path.exists(path):
         return True
+    part = path + ".part"
     try:
-        with urllib.request.urlopen(url, timeout=60) as r, open(path + ".part", "wb") as f:
+        with urllib.request.urlopen(url, timeout=60) as r, open(part, "wb") as f:
             f.write(r.read())
-        os.replace(path + ".part", path)
+        os.replace(part, path)
         return True
     except Exception as e:
         print("missing", url, e)
         return False
+    finally:
+        if os.path.exists(part):
+            os.remove(part)
 
 
 def main():
