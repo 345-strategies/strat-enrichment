@@ -93,7 +93,8 @@ python volume/run.py data/ results/
 
 writes `results/RESULTS.md` (round 1: direction H1-H9, range R1-R2), `RESULTS_ROUND2.md` (E1-E4),
 `RESULTS_ROUND3.md` (forward check of four leads), `RESULTS_ROUND4.md` (confirmation C, management M, sizing Z)
-and `RESULTS_ROUND5.md` (published claims). Missing instruments are skipped.
+and `RESULTS_ROUND5.md` (published claims). Missing instruments are skipped, and round 3 is skipped when neither
+`spyfwd.parquet` nor `qqqfwd.parquet` is present. The command exits 1 if any round that ran failed.
 
 Round 7, Bitcoin:
 

@@ -11,12 +11,19 @@ skipped, and the tables that need them say so.
     iwmfwd, aaplfwd, nvdafwd, tslafwd .parquet  stocks, round 4 confirmation symbols (same forward window)
     eslate.parquet                              futures, ES 2026-05-15 onward (round 4 confirmation)
 
-Writes OUT_DIR/work/ (trade tables) and OUT_DIR/RESULTS*.md, one per round, the same tables as the report."""
+Writes OUT_DIR/work/ (trade tables) and OUT_DIR/RESULTS*.md, one per round, the same tables as the report.
+Round 3 is skipped when neither forward file is present. Exits 1 if any round that ran failed."""
 import os, sys, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FUTURES = {"nq", "es", "eslate"}
 ORDER = ["nq", "es", "spy", "spyfwd", "qqqfwd", "iwmfwd", "aaplfwd", "nvdafwd", "tslafwd", "eslate"]
+
+
+def last_line(stderr, returncode):
+    """The last line a failed step wrote to stderr, or its exit code when it wrote nothing."""
+    lines = (stderr or "").strip().splitlines()
+    return lines[-1] if lines else f"exit code {returncode}"
 
 
 def main():
@@ -32,18 +39,28 @@ def main():
         mk = "futures" if i in FUTURES else "stocks"
         subprocess.run([sys.executable, f"{HERE}/volstudy.py", os.path.join(data, f"{i}.parquet"), i, work, "--market", mk], check=True)
     main3 = [i for i in ("nq", "es", "spy") if i in have]
+    fwd = [i for i in ("spyfwd", "qqqfwd") if i in have]
     steps = [
-        ("analyze.py", "RESULTS.md", main3),                                         # round 1: H1-H9, R1-R2
-        ("analyze2.py", "RESULTS_ROUND2.md", main3 + (["spyfwd"] if "spyfwd" in have else [])),  # round 2: E1-E4
-        ("analyze3.py", "RESULTS_ROUND3.md", []),                                   # round 3: forward check of 4 leads
-        ("analyze4.py", "RESULTS_ROUND4.md", []),                                   # round 4: C, M, Z
-        ("lit.py", "RESULTS_ROUND5.md", []),                                        # round 5: literature
+        ("analyze.py", "RESULTS.md", main3, True),                                         # round 1: H1-H9, R1-R2
+        ("analyze2.py", "RESULTS_ROUND2.md", main3 + (["spyfwd"] if "spyfwd" in have else []), True),  # round 2: E1-E4
+        ("analyze3.py", "RESULTS_ROUND3.md", [], bool(fwd)),                              # round 3: forward check of 4 leads
+        ("analyze4.py", "RESULTS_ROUND4.md", [], True),                                   # round 4: C, M, Z
+        ("lit.py", "RESULTS_ROUND5.md", [], True),                                        # round 5: literature
     ]
-    for script, name, args in steps:
+    failed = 0
+    for script, name, args, runnable in steps:
+        if not runnable:
+            print(f"{name}: skipped (needs spyfwd.parquet or qqqfwd.parquet)", flush=True)
+            continue
         r = subprocess.run([sys.executable, f"{HERE}/{script}", work, os.path.join(out, name), *args],
                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-        print(f"{name}: {'ok' if r.returncode == 0 else 'failed: ' + r.stderr.strip().splitlines()[-1]}", flush=True)
+        if r.returncode == 0:
+            print(f"{name}: ok", flush=True)
+        else:
+            failed += 1
+            print(f"{name}: failed: {last_line(r.stderr, r.returncode)}", flush=True)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
