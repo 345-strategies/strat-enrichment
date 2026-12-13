@@ -128,7 +128,7 @@ Use `futures` or `stocks`. `--tick` sets the stop offset (default 0.25 and 0.01)
 
 ## What this does not do
 
-The enrichment package gives no signals, entries, targets, stops, levels or backtests. It labels bars. What you do with the labels is up to you.
+The enrichment package gives no signals, entries, targets, stops, levels or backtests—it handles session alignment and bar labeling so you can run your own tests on top.
 
 My data is licensed and can't be shared, so bring your own 1-minute bars.
 

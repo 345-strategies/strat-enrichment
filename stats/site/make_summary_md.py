@@ -85,6 +85,6 @@ w("")
 w("## Credit")
 w("")
 w("Format and trade definition after The Strat Stats (NQ) by @notprofgreen: https://x.com/notprofgreen. TheStrat methodology by Rob Smith. "
-  "Bar-type colours and definitions follow TheStrat Suite: https://thestratsuite.com")
+  "Bar-type colors and definitions follow TheStrat Suite: https://thestratsuite.com")
 open(dst, "w").write("\n".join(L) + "\n")
 print(dst, len(L))
