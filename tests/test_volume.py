@@ -31,6 +31,8 @@ def test_volume_study_runs(tmp_path):
     r = subprocess.run([sys.executable, str(ROOT / "volume" / "run.py"), str(data), str(out)],
                        capture_output=True, text=True, check=True)
     assert "RESULTS.md: ok" in r.stdout, r.stdout + r.stderr
+    assert "RESULTS_ROUND3.md: skipped" in r.stdout, r.stdout      # no forward files in this run
+    assert "failed" not in r.stdout, r.stdout
     s1 = pd.read_parquet(out / "work" / "s1_nq.parquet")
     assert len(s1) > 100 and s1.R.notna().all()
     assert (out / "RESULTS.md").read_text().count("| nq | H") >= 9

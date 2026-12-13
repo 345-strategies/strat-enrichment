@@ -7,9 +7,9 @@ set -eu
 here=$(dirname "$0")
 es=$1 nq=$2 rep=$3 out=$4 updated=$5
 mkdir -p "$out"
-python "$here/../build_page.py" "$es" "$out/page.html" --title "Strat Stats" --nq "$nq" --nq-replication "$rep"
-python "$here/make_summary_md.py" "$es" "$rep" "$out/strat-stats.md"
-python "$here/make_site_page.py" "$out/page.html" "$out/strat-stats.md" "$es" "$out/strat-stats.html" "$updated"
-python "$here/make_data_json.py" "$es" "$rep" "$out/strat-stats.json" "$updated"
+python3 "$here/../build_page.py" "$es" "$out/page.html" --title "Strat Stats" --nq "$nq" --nq-replication "$rep"
+python3 "$here/make_summary_md.py" "$es" "$rep" "$out/strat-stats.md"
+python3 "$here/make_site_page.py" "$out/page.html" "$out/strat-stats.md" "$es" "$out/strat-stats.html" "$updated"
+python3 "$here/make_data_json.py" "$es" "$rep" "$out/strat-stats.json" "$updated"
 node "$here/prerender.js" "$out/strat-stats.html"
 rm "$out/page.html"
