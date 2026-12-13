@@ -11,7 +11,7 @@
 :root{
   color-scheme: dark;
   --bg:#0d0f12; --panel:#14171c; --panel2:#1a1e24; --line:#262b33; --fg:#e4e7ec; --dim:#8e96a3; --faint:#5d6571;
-  /* TheStratSuite bar-type colours: green/red are bull/bear only */
+  /* TheStratSuite bar-type colors: green/red are bull/bear only */
   --t1:#ffeb3b; --t1d:#ff9800; --t2u:#4caf50; --t2d:#f23645; --tf2u:#f77c80; --tf2d:#81c784; --t3u:#089981; --t3d:#e91e63;
   /* versus-baseline scale: blue above, violet below (never green/red) */
   --above:79,140,255; --below:167,139,250;
@@ -125,7 +125,7 @@ function rows(tab,tf,dir){return D[tab].filter(r=>r.tf===tf&&(dir==null||r.dir==
 function header(){
   $('#h1').innerHTML = NQ ? `Strat Stats: ${D.info.market} <span class="mk">and NQ</span>` : `Strat Stats: ${D.info.market}`;
   $('#sub').textContent = `Descriptive statistics · ${D.info.market} ${D.info.start} to ${D.info.end} · ${D.info.minutes.toLocaleString()} one-minute bars · ${D.info.tfs.join(' ')}`;
-  $('#types').innerHTML = ORDER.map(t=>chip(t)).join('') + '<span class="note" style="margin-left:6px">TheStratSuite colours. Green and red always mean bull and bear. Above or below the baseline is blue or violet.</span>';
+  $('#types').innerHTML = ORDER.map(t=>chip(t)).join('') + '<span class="note" style="margin-left:6px">TheStratSuite colors. Green and red always mean bull and bear. Above or below the baseline is blue or violet.</span>';
 }
 
 /* ---------------- overview ---------------- */
@@ -323,9 +323,9 @@ function vTrans(){
 }
 
 /* ---------------- context ---------------- */
-const CTX = {ftc:['Timeframe continuity','Colour of every higher bar (all higher timeframes in the atlas, plus D and W) at the setup bar\'s close: aligned means all agree with the trade.', v=>v],
+const CTX = {ftc:['Timeframe continuity','Color of every higher bar (all higher timeframes in the atlas, plus D and W) at the setup bar\'s close: aligned means all agree with the trade.', v=>v],
   nxt_inforce:['Next timeframe in force','Is the next timeframe up beyond its prior bar\'s high or low at the setup close? With, against, failing (broke and came back inside) or none.', v=>v],
-  colour:['Setup bar colour','Did the setup bar close in the trade\'s direction?', v=>v],
+  colour:['Setup bar color','Did the setup bar close in the trade\'s direction?', v=>v],
   rng_bin:['Setup bar size','Setup bar range over the prior 14-bar ATR of its timeframe.', v=>v]};
 const CTXSRC = {ftc:'ftc',nxt_inforce:'inforce',colour:'colour',rng_bin:'rng'};
 function ctxTable(src, lab){
